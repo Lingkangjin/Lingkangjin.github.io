@@ -13,6 +13,12 @@ author_profile: true
 #   status   - optional badge, e.g. "Early access" or "Accepted"
 # The link label is "DOI" for doi.org links and "Link" otherwise. k
 journal_articles:
+  - authors: "Ranier Alexsander Arruda Moura, Khawaja Khalid Mehmood, <strong>Lingkang Jin</strong>, Anne van der Molen, Peter van der Wielen, Phuong Hong Nguyen"
+    title: "A hybrid generative model for synthesizing medium voltage load profiles with flexibility integration responses"
+    venue: "Sustainable Energy, Grids and Networks, 102643"
+    year: "2026"
+    quartile: "Q1"
+    link_url: "https://doi.org/10.1016/j.segan.2026.102643"
   - authors: "<strong>Lingkang Jin</strong>, Laurens Bliek, Nikolaos G. Paterakis"
     title: "Surrogate Models in Power System Scheduling Problems: Learning Active Constraints via Graph Neural Networks"
     venue: "IEEE Transactions on Smart Grid"

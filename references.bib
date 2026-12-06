@@ -8,6 +8,19 @@
       url={https://arxiv.org/abs/2102.00837}, 
 }
 
+@article{ARRUDAMOURA2026102643,
+title = {A hybrid generative model for synthesizing medium voltage load profiles with flexibility integration responses},
+journal = {Sustainable Energy, Grids and Networks},
+pages = {102643},
+year = {2026},
+issn = {2352-4677},
+doi = {https://doi.org/10.1016/j.segan.2026.102643},
+url = {https://www.sciencedirect.com/science/article/pii/S2352467726005254},
+author = {Ranier Alexsander {Arruda Moura} and Khawaja Khalid Mehmood and Lingkang Jin and Anne {van der Molen} and Peter {van der Wielen} and Phuong {Hong Nguyen}},
+keywords = {Autoencoder, Latent space, Copula, Synthetic data, Load shifting, Peak shaving, Flexibility},
+abstract = {To address the limited availability and quality of medium voltage (MV) load profile (LP) datasets, as well as the need for grid flexibility strategies due to increasing congestion, this paper presents a novel hybrid model based on a Conditional Variational Autoencoder (CVAE). The proposed model fits the latent space using a Multivariate Elliptical Copula (CVAE-MEC) to generate high-fidelity synthetic load profiles (SLPs) while enabling the direct representation of flexibility responses, such as load shifting and peak shaving, through modifications of the condition vectors. Preprocessing includes outlier detection and treatment through Multiple Seasonal-Trend Decomposition using LOESS (MSTL). The proposed architecture incorporates an adjustable hyperparameter β and a “free bits” constraint (λ) to enhance the regularization of latent space and prevent posterior collapse. For benchmarking, the latent space is also modelled using Gaussian Mixture Model (CVAE-GMM) and Kernel Density Estimation (CVAE-KDE). Three case studies are presented: Case 1 uses cluster based LPs as conditions, whereas Cases 2 and 3 employ annual hourly mean LPs as conditions to simulate load shifting and peak shaving, respectively, thereby demonstrating grid flexibility behaviours. The results show that CVAE-MEC consistently outperforms the performance of standard CVAE and other hybrid variants in reproducing statistical distributions, seasonal patterns, and temporal correlations using a dataset of thousands of annual transformer measurements across the Netherlands. The model achieves a Jensen-Shannon divergence of 0.013, a normalized root mean squared error of 0.009, and a mean absolute difference of Spearman correlation matrices of 0.013, highlighting its ability to replicate complex data dependencies while supporting flexible and controllable generative modelling.}
+}
+
 @article{Sulzer2021,
   doi = {10.5334/jors.309},
   year = {2021},
