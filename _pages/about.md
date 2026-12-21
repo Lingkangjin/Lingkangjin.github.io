@@ -1,7 +1,24 @@
 ---
 permalink: /
 title: "Lingkang Jin, Ph.D."
-author_profile: true
+
+# Header band (_includes/page-band.html): photo, name, tagline, lead,
+# buttons, affiliation and profile links (from _config.yml → author)
+band: home
+tagline: "Energy systems researcher · Optimization modeler · Data scientist"
+lead: "Bringing the physics of energy assets into fast, AI-supported optimization for more accurate grid decisions."
+actions:
+  - label: "Publications"
+    url: /publications/
+    icon: "fas fa-book-open"
+  - label: "Download CV"
+    url: /files/CV_Jin.pdf
+    icon: "fas fa-file-arrow-down"
+    download: true
+  - label: "Contact"
+    url: "email"   # mailto: the address in _config.yml → author.email
+    icon: "fas fa-envelope"
+    style: inverse
 redirect_from:
   - /about/
   - /about.html
@@ -65,11 +82,6 @@ software:
 
 <style>
   /* Timeline, badges and tagline come from _sass/layout/_academic.scss */
-
-  /* Widen the content column on this page.
-     Remove these two rules to keep the theme's default width. */
-  .page { padding-right: 0 !important; }
-  .page__inner-wrap { max-width: 100% !important; }
 
   /* ───────── Research framework diagram ───────── */
   .arch {
@@ -160,14 +172,14 @@ software:
     .arch__item:hover { transform: none; }
   }
 
-  /* ───────── Latest journal articles: graphical abstract + abstract ───────── */
-  .latest { display: flex; flex-direction: column; gap: 1.1rem; }
+  /* ───────── Latest journal articles: graphical abstract left, title + short abstract right ───────── */
+  .latest { display: flex; flex-direction: column; gap: 1.25rem; }
   .latest__item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
-    gap: 1.1rem;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 1.5rem;
     align-items: start;
-    padding-bottom: 1.1rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--ac-line);
   }
   .latest__item:last-child { border-bottom: none; padding-bottom: 0; }
@@ -175,19 +187,19 @@ software:
     width: 100%;
     height: auto;
     background: #fff;
-    border: 1px solid #d0d0d0;
-    border-radius: 2px;
+    border: 1px solid var(--ac-line);
+    border-radius: 4px;
   }
-  .latest__title { margin: 0 0 0.25rem; font-size: 0.88rem; line-height: 1.3; }
+  .latest__title { margin: 0 0 0.3rem; font-size: 1.05rem; line-height: 1.35; }
   .latest__title a { text-decoration: none; }
   .latest__title a:hover { text-decoration: underline; }
-  .latest__meta { margin: 0 0 0.4rem !important; font-size: 0.72rem !important; line-height: 1.35; color: var(--ac-muted); }
+  .latest__meta { margin: 0 0 0.45rem !important; font-size: 0.82rem !important; line-height: 1.4; color: var(--ac-muted); }
   .latest__abstract {
     margin: 0 !important;
-    font-size: 0.76rem !important;
-    line-height: 1.45;
+    font-size: 0.88rem !important;
+    line-height: 1.5;
     display: -webkit-box;
-    -webkit-line-clamp: 5;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -198,27 +210,29 @@ software:
     border: none;
     background: none;
     color: var(--ac-accent);
-    font-size: 0.8em;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
   }
-  .latest__all { margin-top: 0.5rem; font-size: 0.9em; }
+  .latest__all { margin-top: 0.75rem; font-size: 0.9em; }
 
-  @media (max-width: 760px) {
-    .latest__item { grid-template-columns: 1fr; }
+  @media (max-width: 700px) {
+    .latest__item { grid-template-columns: 1fr; gap: 0.75rem; }
     .latest__fig { max-width: 320px; }
   }
 
   /* ───────── Software ───────── */
+  /* Two packages side by side; one column on phones */
   .software {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
+  @media (max-width: 700px) { .software { grid-template-columns: 1fr; } }
   .software__card {
     display: flex;
     flex-direction: column;
-    padding: 1rem;
+    padding: 1.1rem 1.2rem;
     border: 1px solid var(--ac-line);
     border-radius: 14px 4px 14px 4px;
   }
@@ -251,15 +265,7 @@ software:
 {% assign new_s     = page.news_new_days | default: 30 | times: 86400 %}
 {% assign icons     = "/images/icons/" | relative_url %}
 
-<p class="tagline">Energy systems researcher · Optimization modeler · Data scientist</p>
-
-<p class="hero-lead">Bringing the physics of energy assets into fast, AI-supported optimization for more accurate grid decisions.</p>
-
-<div class="hero-actions">
-  <a class="btn hero-btn" href="{{ '/publications/' | relative_url }}"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</a>
-  <a class="btn hero-btn" href="{{ '/files/CV_Jin.pdf' | relative_url }}" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download CV</a>
-  <a class="btn btn--inverse hero-btn" href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</a>
-</div>
+## About
 
 Lingkang is a postdoctoral researcher in the Electrical Energy Systems group, Department of Electrical Engineering, Eindhoven University of Technology (TU/e), the Netherlands, and a member of EIRES.
 

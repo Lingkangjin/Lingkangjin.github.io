@@ -1,0 +1,39 @@
+{% comment %}
+  Tinted band under the top bar; replaces the old author sidebar.
+  page.band (front matter, default "title" for pages via _config.yml):
+    title   - page title only
+    profile - small photo, title and profile links (publications)
+    home    - photo, name, tagline, lead, buttons, affiliation and profile links
+  Optional front matter: tagline, lead, actions (list of { label, url, icon, style, download };
+  url "email" links to author.email)
+{% endcomment %}
+{% include base_path %}
+{% assign band = page.band | default: "title" %}
+{% assign author = site.author %}
+<section class="page-band page-band--{{ band }}">
+  <div class="page-band__inner">
+    {% if band == "home" or band == "profile" %}
+      {% if author.avatar contains "://" %}{% assign avatar = author.avatar %}{% else %}{% assign avatar = author.avatar | prepend: "/images/" | prepend: base_path %}{% endif %}
+      <img class="page-band__photo" src="{{ avatar }}" alt="{{ author.name }}" fetchpriority="high">
+    {% endif %}
+    <div class="page-band__text">
+      <h1 class="page__title">{{ page.title }}</h1>
+      {% if page.tagline %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
+      {% if page.lead %}<p class="hero-lead">{{ page.lead }}</p>{% endif %}
+      {% if page.actions %}
+      <div class="hero-actions">
+        {% for a in page.actions %}
+          {% if a.url == "email" %}{% assign a_url = author.email | prepend: "mailto:" %}{% elsif a.url contains ":" %}{% assign a_url = a.url %}{% else %}{% assign a_url = a.url | relative_url %}{% endif %}
+          <a class="btn hero-btn{% if a.style == 'inverse' %} btn--inverse{% endif %}" href="{{ a_url }}"{% if a.download %} download{% endif %}>{% if a.icon %}<i class="{{ a.icon }}" aria-hidden="true"></i> {% endif %}{{ a.label }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if band == "home" %}
+        <p class="page-band__affil">{{ author.bio }} · {{ author.employer }} · {{ author.location }}</p>
+      {% endif %}
+      {% if band == "home" or band == "profile" %}
+        {% include profile-links.html %}
+      {% endif %}
+    </div>
+  </div>
+</section>

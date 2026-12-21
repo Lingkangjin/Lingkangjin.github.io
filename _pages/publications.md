@@ -2,7 +2,7 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: true
+band: profile
 
 # Keep each list ordered newest first: numbering counts down from the top.
 # Fields: authors, title, venue, year, link_url, quartile, status, abstract, figure
@@ -118,7 +118,7 @@ conference_proceedings:
     year: "2026"
     status: "Accepted"
     link_url: ""
-  - authors: "Ranier Alexsander Arruda Moura, Niek Brekelmans, <strong>Lingkang Jin</strong>, Khawja Khalid Mehmood, Anne van der Molen, Peter van der Wielen, Phuong Hong Nguyen"
+  - authors: "Ranier Alexsander Arruda Moura, Niek Brekelmans, <strong>Lingkang Jin</strong>, Khawaja Khalid Mehmood, Anne van der Molen, Peter van der Wielen, Phuong Hong Nguyen"
     title: "A Hybrid Load Synthesizing Model Applied to Distribution Transformer Thermal Degradation"
     venue: "Energy Informatics Conference 2026, Beijing, China"
     year: "2026"

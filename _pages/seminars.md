@@ -2,7 +2,6 @@
 layout: archive
 title: "Seminar series"
 permalink: /talks/seminars/
-author_profile: true
 ---
 
 {% comment %} Content lives in the `details` field of _data/talks.yml (organized events). {% endcomment %}
@@ -22,7 +21,16 @@ author_profile: true
   .seminar h4 { margin: 1rem 0 0.4rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ac-muted); }
   .seminar p { font-size: 0.9em; line-height: 1.5; margin: 0 0 0.5rem; }
 
-  .speaker { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 0.9rem; }
+  /* Speakers as cards, side by side when there is room */
+  .speakers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+  .speaker {
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--ac-line);
+    border-radius: 12px 3px 12px 3px;
+    background: var(--global-bg-color);
+  }
+  .speaker p { text-align: left !important; }
   .speaker__photo { width: 72px; height: 72px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--ac-line); }
   .speaker__name { margin: 0; font-weight: 700; font-size: 0.95em; }
   .speaker__aff { margin: 0 0 0.3rem; color: var(--ac-muted); font-size: 0.85em; }
@@ -51,6 +59,7 @@ author_profile: true
   {% endif %}
 
   <h4>Speaker{% if d.speakers.size > 1 %}s{% endif %}</h4>
+  <div class="speakers">
   {% for s in d.speakers %}
   <div class="speaker">
     {% if s.photo and s.photo != "" %}<img class="speaker__photo" src="{{ s.photo | relative_url }}" alt="{{ s.name }}" loading="lazy">{% endif %}
@@ -61,5 +70,6 @@ author_profile: true
     </div>
   </div>
   {% endfor %}
+  </div>
 </section>
 {% endfor %}

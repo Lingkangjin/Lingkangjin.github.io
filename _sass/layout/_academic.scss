@@ -464,15 +464,43 @@ html[data-theme="dark"] {
   li { margin-bottom: 0.25rem; }
 }
 
-.place-list {
-  columns: 2 16rem;
-  column-gap: 2rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 0.9rem;
+/* Places under the map: chips with an entry count, most entries first */
+.place-list__title { margin: 1.25rem 0 0.25rem; font-size: 1.05rem; }
 
-  li { break-inside: avoid; margin-bottom: 0.5rem; }
+.place-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0.4rem 0 1rem;
+  padding: 0;
+  font-size: 0.85rem;
+
+  li { margin: 0; }
+
+  .place-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.4rem 0.25rem 0.7rem;
+    border: 1px solid var(--ac-line);
+    border-radius: 999px;
+    color: var(--ac-ink);
+    text-decoration: none !important;
+
+    &:hover, &:focus-visible { border-color: var(--ac-accent); background: var(--ac-panel); }
+  }
+}
+
+.place-list__count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--ac-panel);
+  color: var(--ac-accent);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Buttons in theme colors ----------
@@ -1016,3 +1044,282 @@ html[data-accent="red"][data-theme="dark"] {
 }
 .course-table__years { white-space: nowrap; }
 .course-notes { margin: 0 0 1rem 1.1rem; padding: 0; font-size: 0.9em; li { margin-bottom: 0.35rem; } }
+
+
+/* ==========================================================================
+   REDESIGN: centred column, top bar and tinted header band
+   (replaces the author sidebar; see REDESIGN.md, B1 and B2)
+   ========================================================================== */
+
+$content-width: 1080px;
+
+/* ---------- Centred content, about 1080px wide ---------- */
+
+#main {
+  max-width: $content-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+
+  @include breakpoint($x-large) { max-width: $content-width; }
+  @media (max-width: 600px) { padding-left: 16px; padding-right: 16px; }
+}
+
+/* The theme reserves columns for the sidebar; with no sidebar the page
+   and archive use the full centred column */
+.page,
+.archive {
+  float: none !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.page .page__inner-wrap { max-width: 100%; }
+
+/* ---------- Top bar: name left, links right ---------- */
+
+.masthead__inner-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 0.5em 24px;
+
+  @include breakpoint($x-large) { max-width: $content-width; }
+  @media (max-width: 600px) { padding: 0.5em 16px; }
+}
+
+.masthead__brand {
+  flex: none;
+  color: var(--global-masthead-link-color) !important;
+  font-size: 1.1rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &:hover { color: var(--ac-accent) !important; }
+}
+
+.masthead__menu { flex: 1 1 auto; min-width: 0; }
+
+.greedy-nav {
+  min-width: 0;
+
+  /* Links sit on the right; the list keeps its natural width so the
+     priority-plus script can still measure it */
+  .visible-links {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    margin-left: auto;
+
+    li {
+      display: block;
+
+      &:first-child { font-weight: normal; a { margin-left: 1rem; } }
+    }
+  }
+
+  /* Leave room for the "more" button when it is shown */
+  button:not(.hidden) ~ .visible-links { margin-right: 3rem; }
+
+  .masthead__menu-item.is-current > a { font-weight: 700; color: var(--global-masthead-link-color); }
+}
+
+.hidden-links .masthead__menu-item.is-current > a { font-weight: 700; }
+
+/* ---------- Tinted header band ---------- */
+
+.page-band {
+  margin: 0;
+  background: var(--ac-panel);
+  border-bottom: 1px solid var(--ac-line);
+}
+
+.page-band__inner {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 2.25rem 24px;
+
+  @media (max-width: 600px) { padding: 1.5rem 16px; gap: 1.25rem; }
+}
+
+.page-band__text { flex: 1 1 auto; min-width: 0; }
+
+.page-band .page__title {
+  margin: 0;
+  font-size: 2.2rem;
+  line-height: 1.15;
+
+  @media (max-width: 600px) { font-size: 1.7rem; }
+}
+
+.page-band .tagline { margin: 0.5rem 0 0.4rem; }
+.page-band .hero-lead { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.45; }
+.page-band .hero-actions { margin: 0 0 1rem; }
+
+.page-band__affil {
+  margin: 0 0 0.6rem;
+  color: var(--ac-muted);
+  font-size: 0.9rem;
+}
+
+/* Photo: rounded on one diagonal with an offset frame, as the old sidebar avatar */
+.page-band__photo {
+  flex: none;
+  width: 200px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 28px 4px 28px 4px;
+  box-shadow: 8px 8px 0 0 var(--ac-accent-2);
+}
+
+.page-band--home .page-band__inner { align-items: flex-start; padding-top: 2.75rem; padding-bottom: 2.75rem; }
+
+.page-band--profile .page-band__photo {
+  width: 88px;
+  border-radius: 16px 3px 16px 3px;
+  box-shadow: 4px 4px 0 0 var(--ac-accent-2);
+}
+
+.page-band--title .page-band__inner { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+
+@media (max-width: 700px) {
+  .page-band--home .page-band__inner { flex-direction: column; }
+  .page-band--home .page-band__photo { width: 140px; box-shadow: 5px 5px 0 0 var(--ac-accent-2); }
+  .page-band--profile .page-band__photo { width: 64px; }
+}
+
+/* ---------- Profile links (band and footer) ---------- */
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+
+  li { margin: 0; }
+
+  a {
+    color: var(--ac-accent);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  i { margin-right: 0.3em; }
+}
+
+.page__footer-follow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1.1rem;
+  margin-bottom: 0.75rem;
+
+  .profile-links { justify-content: center; font-size: 0.8rem; }
+
+  .page__footer-feed { font-size: 0.8rem; text-decoration: none; white-space: nowrap; }
+}
+
+.page__footer footer {
+  max-width: $content-width;
+  margin: 0 auto;
+}
+
+/* ---------- Spacing and type in the wider column (REDESIGN.md, B7) ---------- */
+
+/* Section headings a step larger, so they separate long pages */
+.page__content h2,
+.archive h2 { font-size: 1.5rem; margin-top: 1.8em; }
+
+/* Lists read at body size instead of 0.9rem */
+.entry-list li,
+.entry-list--news li { font-size: 0.95rem; }
+.entry-list--pubs li { font-size: 0.93rem; margin-bottom: 0.65rem; }
+
+/* Year headings in timelines slightly more spaced */
+.timeline__block { margin-bottom: 1.4rem; }
+
+/* ---------- Redesign, second pass (canvas mockup) ---------- */
+
+/* Name in the top bar in the heading serif; current page underlined in the accent */
+.masthead__brand { font-family: $header-font-family; font-size: 1.25rem; }
+.greedy-nav .masthead__menu-item.is-current > a {
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--ac-accent);
+}
+
+/* One-line introduction under the title in the plain title band */
+.page-band--title .hero-lead {
+  margin: 0.45rem 0 0;
+  max-width: 42rem;
+  color: var(--ac-muted);
+  font-size: 1.05rem;
+}
+.page-band--title .hero-actions { margin: 1rem 0 0; }
+
+/* Events page: places listed beside the map on wide screens */
+.site-map-layout {
+  @media (min-width: 900px) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+
+    .site-map { margin-bottom: 0; }
+    .place-list__title { margin-top: 0.5rem; }
+    .site-map-places .section-intro { font-size: 0.85rem; }
+
+    /* Rows instead of chips: name left, count right */
+    .place-list {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 0;
+      max-height: 400px;
+      overflow-y: auto;
+
+      li { width: 100%; }
+
+      .place-link {
+        display: flex;
+        width: 100%;
+        padding: 0.4rem 0.2rem;
+        border: 0;
+        border-bottom: 1px solid var(--ac-line);
+        border-radius: 0;
+      }
+      .place-list__count { margin-left: auto; }
+    }
+  }
+}
+
+/* Teaching page: PhD students as cards */
+.sup-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.sup-card {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--ac-line);
+  border-radius: 12px 3px 12px 3px;
+  background: var(--global-bg-color);
+}
+.sup-card__meta { margin: 0 0 0.25rem !important; color: var(--ac-muted); font-size: 0.8rem; font-weight: 600; }
+.sup-card__name { margin: 0 0 0.25rem !important; font-size: 1.05rem; line-height: 1.3; }
+.sup-card__name a { text-decoration: none; }
+.sup-card__title { margin: 0 !important; font-size: 0.88rem; line-height: 1.45; text-align: left !important; }

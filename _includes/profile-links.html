@@ -1,0 +1,17 @@
+{% comment %}
+  Inline list of profile links from site.author in _config.yml.
+  Used in the page band (home, publications) and the footer.
+  Params: class - extra class on the <ul>
+{% endcomment %}
+{% assign author = site.author %}
+<ul class="profile-links {{ include.class }}">
+  {% if author.email %}<li><a href="mailto:{{ author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i>Email</a></li>{% endif %}
+  {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-fw ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}
+  {% if author.orcid %}<li><a href="{{ author.orcid }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-fw ai-orcid" aria-hidden="true"></i>ORCID</a></li>{% endif %}
+  {% if author.semantic %}<li><a href="{{ author.semantic }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-fw ai-semantic-scholar" aria-hidden="true"></i>Semantic Scholar</a></li>{% endif %}
+  {% if author.arxiv %}<li><a href="{{ author.arxiv }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-fw ai-arxiv" aria-hidden="true"></i>arXiv</a></li>{% endif %}
+  {% if author.researchgate %}<li><a href="{{ author.researchgate }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>{% endif %}
+  {% if author.scopus %}<li><a href="{{ author.scopus }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-fw ai-scopus" aria-hidden="true"></i>Scopus</a></li>{% endif %}
+  {% if author.github %}<li><a href="https://github.com/{{ author.github }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+  {% if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+</ul>

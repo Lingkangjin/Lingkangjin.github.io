@@ -2,7 +2,7 @@
 layout: archive
 title: "Projects"
 permalink: /portfolio/
-author_profile: true
+lead: "Research projects with grid operators, industry and European partners, most recent first."
 
 # Projects are listed in the order below (most recent first). The CV links here.
 # Fields: title, subtitle, period, funding, excerpt, link, role, partners (list), image,
@@ -125,27 +125,28 @@ projects:
 
 <style>
   .portfolio {
-    --card-gap: 1.75rem;
-    --img-width: 260px;
     --muted: var(--ac-muted);
     --border: var(--ac-line);
     --badge-bg: var(--ac-info-bg);
     --badge-fg: var(--ac-info-fg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--card-gap);
+    /* Two-column card grid; one column on phones (see the media query below) */
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
     margin-top: 1rem;
   }
 
   .project {
     display: grid;
-    grid-template-columns: var(--img-width) 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
     align-items: start;
-    padding-bottom: var(--card-gap);
-    border-bottom: 1px solid var(--border);
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 14px 4px 14px 4px;
+    background: var(--global-bg-color);
   }
-  .project:last-child { border-bottom: none; }
 
   .project__media {
     aspect-ratio: 16 / 10;
@@ -165,7 +166,7 @@ projects:
   }
 
   .project__title {
-    margin: 0 0 0.15rem;
+    margin: 0 0 0.15rem !important;
     font-size: 1.15em;
     line-height: 1.3;
   }
@@ -225,14 +226,35 @@ projects:
   /* Text-only cards (show_images: false) */
   .project--text { grid-template-columns: 1fr; }
 
-  @media (max-width: 768px) {
-    .project { grid-template-columns: 1fr; }
+  /* Card titles are h2 for the outline but should not get the section-heading rule */
+  .portfolio .project__title { padding-bottom: 0; }
+  .portfolio .project__title::after { display: none; }
+
+  /* Earlier projects: compact cards, three per row on wide screens */
+  .portfolio-compact {
+    --muted: var(--ac-muted);
+    --border: var(--ac-line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1rem;
+  }
+  .project--compact { gap: 0; padding: 0.9rem 1.1rem; }
+  .project--compact .project__title { margin: 0 0 0.2rem !important; font-size: 1.05em; }
+  .project--compact .project__subtitle { margin: 0; text-align: left !important; }
+  .project__when { margin: 0 0 0.2rem !important; font-size: 0.78em; font-weight: 600; color: var(--muted); }
+
+  @media (max-width: 700px) {
+    .portfolio { grid-template-columns: 1fr; }
     .project__media { max-width: 360px; }
   }
 </style>
 
+{% comment %} Projects with an excerpt get a full card; the others are listed compactly below {% endcomment %}
+{% assign main_projects = page.projects | where_exp: "p", "p.excerpt" %}
+{% assign earlier_projects = page.projects | where_exp: "p", "p.excerpt == nil" %}
+
 <div class="portfolio">
-{% for project in page.projects %}
+{% for project in main_projects %}
   <article class="project{% unless page.show_images %} project--text{% endunless %}">
 
     {% if page.show_images and project.image %}
@@ -299,3 +321,16 @@ projects:
   </article>
 {% endfor %}
 </div>
+
+{% if earlier_projects.size > 0 %}
+<h2 id="earlier">Earlier national projects</h2>
+<div class="portfolio-compact">
+{% for project in earlier_projects %}
+  <article class="project project--compact">
+    <p class="project__when">{{ project.period }}{% if project.funding %} · {{ project.funding }}{% endif %}</p>
+    <h3 class="project__title">{% if project.link %}<a href="{{ project.link }}" target="_blank" rel="noopener noreferrer">{{ project.title }}</a>{% else %}{{ project.title }}{% endif %}</h3>
+    {% if project.subtitle %}<p class="project__subtitle">{{ project.subtitle }}</p>{% endif %}
+  </article>
+{% endfor %}
+</div>
+{% endif %}

@@ -2,7 +2,6 @@
 layout: archive
 title: "CV"
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 
@@ -11,6 +10,13 @@ redirect_from:
 # projects (/portfolio/), teaching and supervision (/teaching/), publications.
 # Open-source software is on the homepage. Awards come from _data/awards.yml.
 cv_pdf: "/files/CV_Jin.pdf"
+# Header band: lead line and download button (_includes/page-band.html)
+lead: "Postdoctoral Researcher, Electrical Energy Systems group, Eindhoven University of Technology"
+actions:
+  - label: "Download full CV (PDF)"
+    url: /files/CV_Jin.pdf
+    icon: "fas fa-file-arrow-down"
+    download: true
 subtitle: "Postdoctoral Researcher, Electrical Energy Systems group, Eindhoven University of Technology"
 
 # ── Academic positions (most recent first) ───────────────────────
@@ -20,7 +26,7 @@ positions:
     place: "Electrical Energy Systems (EES) group, Department of Electrical Engineering, Eindhoven University of Technology, Eindhoven (NL)"
     bullets:
       - "Task leader in the RVO-MOOI projects <strong>ORKEST</strong> (with Stedin) and <strong>NO-GIZMOS</strong> (with Enexis) on grid congestion management; leader of the optimization module (Result 4) of ORKEST."
-      - "Co-supervision of 3 PhD students and supervision of 5 MSc theses; co-lecturer of <em>Electricity Markets: Modeling and Optimization</em>."
+      - "Co-supervision of %N_PHD% PhD students and supervision of %N_MSC% MSc theses; co-lecturer of <em>Electricity Markets: Modeling and Optimization</em>."
       - "Task leader (Tasks 2.3 and 4.2) in the Erasmus+ project <strong>SG-SKILL</strong>; member of the EES group's strategic funding task force; proposal writing."
   - period: "03/2023 – 07/2023"
     role: "Visiting PhD Researcher"
@@ -32,6 +38,9 @@ positions:
     grant: "Erasmus+ Campus World grant"
     place: "DTU Energy, Technical University of Denmark, Copenhagen (DK)"
     note: "Host: <a href='https://orbit.dtu.dk/en/persons/henrik-lund-frandsen/' target='_blank' rel='noopener noreferrer'>Prof. Henrik Lund Frandsen</a>; co-host: <a href='https://orbit.dtu.dk/en/persons/rafael-nogueira-nakashima/' target='_blank' rel='noopener noreferrer'>Dr. Rafael Nogueira Nakashima</a>. Output: thermo-electrochemical modelling of alkaline electrolysis."
+
+# %N_PHD% and %N_MSC% in a bullet are filled in from the supervision lists on
+# _pages/teaching.md (TU/e entries only), so the two pages always agree.
 
 # ── Education (most recent first) ────────────────────────────────
 education:
@@ -203,8 +212,6 @@ references:
     --panel: var(--ac-panel);
   }
 
-  .cv__subtitle { margin: -0.2rem 0 0.6rem; font-style: italic; color: var(--muted); }
-  .cv__download { margin: 0 0 1.2rem; }
 
   /* Date column + content (positions, education, projects, awards) */
   .cv-timeline { list-style: none; margin: 0 0 1rem; padding: 0; }
@@ -246,29 +253,30 @@ references:
   .cv-link span { color: var(--muted); line-height: 1.4; }
   .cv-link:hover { box-shadow: 4px 4px 0 0 var(--ac-accent-2); transform: translate(-2px, -2px); }
 
-  /* Funding schemes: linked chips with a short note */
-  .cv-funding { list-style: none; margin: 0.3rem 0 1.2rem; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.5rem 0.9rem; }
-  .cv-funding li { margin: 0; padding: 0.35rem 0 0.35rem 0.7rem; border-left: 3px solid var(--ac-accent-2);
-    font-size: 0.86em; line-height: 1.35; text-align: left; }
+  /* Card grid shared by funding schemes, skills and references */
+  .cv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin: 0.4rem 0 1.2rem; }
+  .cv-card {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 12px 3px 12px 3px;
+    background: var(--panel);
+    font-size: 0.86em;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  /* Funding schemes: one card each, linked name and a short note */
+  .cv-funding { list-style: none; padding: 0; }
+  .cv-funding li { margin: 0; }
   .cv-funding a { font-weight: 600; }
   .cv-funding a .fa-arrow-up-right-from-square { font-size: 0.7em; margin-left: 0.2rem; opacity: 0.7; }
   .cv-funding span { display: block; color: var(--muted); font-size: 0.92em; }
 
-  /* Skills accordions */
-  .cv-skill {
-    margin-bottom: 0.75rem;
-    padding: 0.5rem 0.9rem;
-    border-left: 4px solid var(--border);
-    background: var(--panel);
-    border-radius: 0 6px 6px 0;
-  }
-  .cv-skill[open] { border-left-color: var(--accent); }
-  .cv-skill summary { font-weight: bold; cursor: pointer; }
-  .cv-skill summary:hover,
-  .cv-skill summary:focus-visible { color: var(--accent); }
-  .cv-skill ul { margin: 0.6rem 0 0.2rem 1.1rem; }
-  .cv-skill li { margin-bottom: 0.35rem; }
+  /* Technical skills: open cards, two or three per row */
+  .cv-skills { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .cv-skill h3 { margin: 0 0 0.5rem; font-size: 1em; line-height: 1.3; color: var(--accent); }
+  .cv-skill ul { margin: 0 0 0 1.1rem; padding: 0; }
+  .cv-skill li { margin-bottom: 0.4rem; text-align: left !important; }
 
   /* Accessible tooltips: hover, keyboard focus or tap */
   .cv abbr.tip {
@@ -318,8 +326,6 @@ references:
   .cv-langs span { color: var(--muted); }
 
   /* References */
-  .cv-refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin: 0.4rem 0 1rem; }
-  .cv-ref { padding: 0.7rem 0.9rem; border: 1px solid var(--border); border-radius: 12px 3px 12px 3px; font-size: 0.85em; line-height: 1.4; }
   .cv-ref a { font-weight: bold; }
   .cv-ref p { margin: 0.2rem 0 0 !important; text-align: left !important; }
   .cv-ref em { color: var(--muted); }
@@ -332,15 +338,11 @@ references:
 
 <div class="cv" markdown="1">
 
-<p class="cv__subtitle">{{ page.subtitle }}</p>
-
-<p class="cv__download">
-  <a class="btn btn--primary" href="{{ page.cv_pdf | relative_url }}" download>
-    <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download full CV (PDF)
-  </a>
-</p>
-
 ## Academic positions
+
+{% assign teaching_page = site.pages | where: "permalink", "/teaching/" | first %}
+{% assign n_phd = teaching_page.phd_supervision | size | append: "" %}
+{% assign n_msc = teaching_page.msc_supervision | where: "institution", "TU/e" | size | append: "" %}
 
 <ul class="cv-timeline">
 {% for x in page.positions %}
@@ -349,7 +351,7 @@ references:
     <div>
       <div class="cv-timeline__title">{{ x.role }}{% if x.grant %} <span class="cv-timeline__note">({{ x.grant }})</span>{% endif %}</div>
       <div class="cv-timeline__sub">{{ x.place }}</div>
-      {% if x.bullets %}<ul>{% for b in x.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+      {% if x.bullets %}<ul>{% for b in x.bullets %}<li>{{ b | replace: "%N_PHD%", n_phd | replace: "%N_MSC%", n_msc }}</li>{% endfor %}</ul>{% endif %}
       {% if x.note %}<div class="cv-timeline__note">{{ x.note }}</div>{% endif %}
     </div>
   </li>
@@ -387,9 +389,9 @@ references:
 
 <h2 id="funding">Funding schemes</h2>
 
-<ul class="cv-funding">
+<ul class="cv-funding cv-cards">
 {% for f in page.funding_schemes %}
-  <li><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ f.name }}<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% if f.note %}<span>{{ f.note }}</span>{% endif %}</li>
+  <li class="cv-card"><a href="{{ f.url }}" target="_blank" rel="noopener noreferrer">{{ f.name }}<i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>{% if f.note %}<span>{{ f.note }}</span>{% endif %}</li>
 {% endfor %}
 </ul>
 
@@ -418,16 +420,18 @@ references:
 
 ## Technical skills
 
+<div class="cv-skills cv-cards">
 {% for group in page.skills %}
-<details class="cv-skill"{% if group.open %} open{% endif %}>
-  <summary>{{ group.title }}</summary>
+<section class="cv-skill cv-card">
+  <h3>{{ group.title }}</h3>
   <ul>
   {% for item in group.items %}
     <li><strong>{{ item.label }}:</strong> {{ item.text }}</li>
   {% endfor %}
   </ul>
-</details>
+</section>
 {% endfor %}
+</div>
 
 ## Languages and certificates
 
@@ -445,9 +449,9 @@ references:
 
 ## References
 
-<div class="cv-refs">
+<div class="cv-refs cv-cards">
 {% for r in page.references %}
-  <div class="cv-ref">
+  <div class="cv-ref cv-card">
     <a href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{{ r.name }}</a>
     <p>{{ r.affiliation }}</p>
     <p><em>{{ r.relation }}</em></p>

@@ -2,7 +2,7 @@
 layout: archive
 title: "Teaching and supervision"
 permalink: /teaching/
-author_profile: true
+lead: "Courses at TU/e and UNIVPM, and the PhD and MSc students I (co-)supervise."
 # ── Courses (overview table, also in the PDF CV) ─────────────────────────────────────────────────────
 teaching_table:
   - years: "2025 – 2026"
@@ -199,27 +199,15 @@ msc_supervision:
 
 ## PhD co-supervision
 
-{% assign phd_years = page.phd_supervision | map: "year" | uniq | sort | reverse %}
-
-<div class="timeline">
-  {% for yr in phd_years %}
-    {% assign yr_phds = page.phd_supervision | where: "year", yr %}
-    <div class="timeline__block">
-      <div class="timeline__year">{{ yr }}</div>
-      <ul class="entry-list">
-        {% for phd in yr_phds %}
-          {% for global_phd in page.phd_supervision %}
-            {% if global_phd.title == phd.title %}
-              {% assign p_idx = forloop.rindex %}
-            {% endif %}
-          {% endfor %}
-          <li>
-            <span class="entry-tag">[P{{ p_idx }}]</span> <strong>{% if phd.url %}<a href="{{ phd.url }}" target="_blank" rel="noopener noreferrer">{{ phd.name }}</a>{% else %}{{ phd.name }}{% endif %}</strong>, <i>{{ phd.title }}</i>, {{ phd.institution }}.
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% endfor %}
+{% comment %} One card per student, newest first; numbering counts down ([P3] … [P1]) {% endcomment %}
+<div class="sup-cards">
+{% for phd in page.phd_supervision %}
+  <article class="sup-card">
+    <p class="sup-card__meta"><span class="entry-tag">[P{{ forloop.rindex }}]</span> {{ phd.year }}{% if phd.institution %} · {{ phd.institution }}{% endif %}</p>
+    <h3 class="sup-card__name">{% if phd.url %}<a href="{{ phd.url }}" target="_blank" rel="noopener noreferrer">{{ phd.name }}</a>{% else %}{{ phd.name }}{% endif %}</h3>
+    <p class="sup-card__title">{{ phd.title }}</p>
+  </article>
+{% endfor %}
 </div>
 
 ## MSc thesis supervision

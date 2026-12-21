@@ -18,9 +18,15 @@
   <label><input type="checkbox" value="talk" checked> <span class="map-swatch map-swatch--talk"></span> Talks and events</label>
 </div>
 
+<div class="site-map-layout">
 <div id="site-map" class="site-map" role="region" aria-label="Map of locations"></div>
 
-<ul id="place-list" class="place-list"></ul>
+<div class="site-map-places">
+<h3 class="place-list__title" id="places">Places</h3>
+<p class="section-intro">Number of entries per place, most first; select a place to show it on the map.</p>
+<ul id="place-list" class="place-list" aria-labelledby="places"></ul>
+</div>
+</div>
 
 <noscript>
   <p>The map needs JavaScript. The same information is on the <a href="{{ '/talks/' | relative_url }}">events page</a> and in the <a href="{{ '/cv/' | relative_url }}">CV</a>.</p>
@@ -149,11 +155,13 @@
       }).bindPopup(html, { maxWidth: 280, autoPanPaddingTopLeft: [20, 40] }).bindTooltip(p.name).addTo(layer);
 
       bounds.push([p.lat, p.lng]);
-      listHtml.push('<li><span class="map-swatch map-swatch--' + main + '"></span> <a href="#' + key + '" class="place-link"><strong>' + esc(p.name) + "</strong></a> " +
-        '<span class="entry-meta">· ' + items.length + (items.length === 1 ? " entry" : " entries") + "</span></li>");
+      listHtml.push({ n: items.length, name: p.name, html: '<li><a href="#' + key + '" class="place-link"><span class="map-swatch map-swatch--' + main + '"></span> ' + esc(p.name) +
+        ' <span class="place-list__count">' + items.length + '<span class="visually-hidden"> ' + (items.length === 1 ? "entry" : "entries") + "</span></span></a></li>" });
     });
 
-    document.getElementById("place-list").innerHTML = listHtml.join("");
+    /* Chips under the map: most entries first, then alphabetical */
+    listHtml.sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
+    document.getElementById("place-list").innerHTML = listHtml.map(function (x) { return x.html; }).join("");
     if (fit && bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 6 });
   }
 
