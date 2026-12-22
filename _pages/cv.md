@@ -200,9 +200,15 @@ references:
     relation: "Co-host of PhD visit (2022)"
 ---
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/css/flag-icons.min.css">
-
 <style>
+  /* Flag icons (flag-icons 7.2.3, MIT), self-hosted in /assets/vendor/flags/.
+     Add the SVG there when a new flag code is used above. */
+  .fi { display: inline-block; width: 1.333333em; line-height: 1em; position: relative;
+        background-size: contain; background-position: 50%; background-repeat: no-repeat; }
+  .fi::before { content: "\00a0"; }
+  {% for l in page.languages %}.fi-{{ l.flag }} { background-image: url("{{ '/assets/vendor/flags/' | append: l.flag | append: '.svg' | relative_url }}"); }
+  {% endfor %}
+
   /* All rules are scoped to .cv so they don't affect other pages */
   .cv {
     /* Colors follow the shared tokens in _sass/layout/_academic.scss */

@@ -9,7 +9,8 @@
   _data/places.yml. Add a place there once and reference it by key.
 {% endcomment %}
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+{% comment %} Leaflet 1.9.4 is self-hosted (BSD-2, /assets/vendor/leaflet/). {% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.min.css' | relative_url }}">
 
 
 <div class="map-filters" role="group" aria-label="Filter map entries">
@@ -32,7 +33,9 @@
   <p>The map needs JavaScript. The same information is on the <a href="{{ '/talks/' | relative_url }}">events page</a> and in the <a href="{{ '/cv/' | relative_url }}">CV</a>.</p>
 </noscript>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<p class="site-map-privacy"><small>Map tiles are loaded from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, which receives your IP address to deliver them. See the <a href="{{ '/privacy/' | relative_url }}">privacy notice</a>.</small></p>
+
+<script src="{{ '/assets/vendor/leaflet/leaflet.min.js' | relative_url }}"></script>
 <script>
 (function () {
   var PLACES = {{ site.data.places | jsonify }};
@@ -76,12 +79,12 @@
   });
 
   var map = L.map("site-map", { scrollWheelZoom: false, worldCopyJump: true });
-  /* Open, key-free tile servers; the next one is tried if tiles keep failing */
+  /* Key-free tile server (OpenStreetMap Foundation, UK: EU adequacy decision).
+     The former Esri fallback (US) was dropped so tiles never leave EU/adequate countries.
+     Further providers can be appended; the next one is tried if tiles keep failing. */
   var PROVIDERS = [
     { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' },
-    { url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-      attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }
   ];
   var providerIdx = 0, tileErrors = 0, tiles = null;
   function useProvider(i) {
