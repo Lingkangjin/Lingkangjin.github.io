@@ -101,7 +101,7 @@ _sass/
   layout/_academic.scss  All custom styles (palette, timeline, badges, filters, chart…)
   theme/_clean_*.scss    Light / dark base colors
 files/                   PDFs served as-is (CV, papers): /files/<name>.pdf
-images/                  Photos, logos, icons, favicon, paper covers (images/papers/)
+images/                  Photos, logos, icons, favicon, paper covers
 ```
 
 Unused template files (demo posts, old talk/teaching collections, generators, demo images)
@@ -122,7 +122,7 @@ journal_articles:            # or conference_proceedings:
     status: "Early access"   # optional badge
     link_url: "https://doi.org/10.xxxx/yyyy"   # doi.org links also fill the BibTeX doi
     abstract: "…"           # optional; newest 3 with an abstract are featured on the homepage
-    figure: "/images/papers/J14.svg"   # optional graphical abstract for the homepage
+    figure: "J14"   # optional graphical abstract for the homepage: _includes/papers/J14.svg
 ```
 Keep lists **newest first**; numbering ([J13], [C20]) is automatic. The circles, the
 per-year chart, filters, search and the "Cite" BibTeX are all generated from these fields.
@@ -194,13 +194,16 @@ projects:
 
 ## 5. Images and generated files
 
-- **Graphical abstracts** (homepage, *Latest journal articles*): TikZ pictures in `_tikz/papers/`
-  (`J13.tex`, ...; shared preamble and classic xcolor colors in `common.tex`: white background,
-  black text and arrows, `blue!70!black`, `red!75!black`, `green!55!black`, `orange`, ...), compiled
-  to `images/papers/J13.svg` and referenced by `figure:` on the publication. Edit the `.tex`, then run
-  `bash _tikz/papers/build.sh` (needs `latex` + `dvisvgm`, e.g. MiKTeX). Text is converted to
-  outlines, so the SVGs look the same in every browser. For a new paper, copy a `J1x.tex`,
-  keep the 8 x 6 cm canvas, and build. `_tikz/` starts with `_`, so Jekyll does not publish it.
+- **Graphical abstracts** (homepage, *Latest journal articles*): hand-written SVG in
+  `_includes/papers/` (`J13.svg`, ...), referenced by `figure: "J13"` on the publication and
+  inlined into the page, so they take the accent color (`--brand-*`) and stay light in dark mode.
+  They are still until clicked; a click plays the method once and ends on the still picture.
+  Drawing and motion styles (`.ga-*`) live in `_pages/about.md`. For a new paper, copy a
+  `J1x.svg`, keep the 400 x 300 viewBox, give the marker a unique id (`j14-arrow`), use the `ga-*`
+  color classes (no hard-coded colors), and give each step `class="ga-in"` (or `ga-pop`,
+  `ga-rise`, `ga-draw`, `ga-go`, `ga-slide`) with `style="--d:<delay>s"`. An element with a
+  motion class must not have its own `transform` attribute. `_tikz/papers/` holds the original
+  static TikZ drafts; `build.sh` writes to `images/papers/`, which the site no longer uses.
 - **OpenAlex snapshot** (`_data/openalex.yml`): the Publications summary box loads citations,
   h-index and topics live from OpenAlex in the browser and falls back to this file. To refresh it:
   ```bash

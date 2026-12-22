@@ -1,0 +1,82 @@
+<svg class="ga" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Graphical abstract: real low-voltage grid data with prices, load and PV feed one binary classifier per constraint; each constraint is sorted as active, inactive or unpredictable, and active plus unpredictable constraints are kept in the reduced model. Result: up to 10 times faster with an objective deviation of minus 3 to plus 4 percent.">
+  <defs>
+    <marker id="j12-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ga-ink-f" d="M 0 1 L 10 5 L 0 9 L 2.2 5 z"/>
+    </marker>
+  </defs>
+  <rect class="ga-bg" width="400" height="300"/>
+  <!-- Real grid data -->
+  <g class="ga-in" style="--d:0s">
+    <text class="ga-h" x="65" y="32">Real LV grid</text>
+    <text class="ga-s" x="65" y="48">prices, load and PV</text>
+    <rect class="ga-panel" x="20" y="62" width="90" height="140" rx="5"/>
+    <circle class="ga-acc-f" cx="65" cy="80" r="6"/>
+    <line class="ga-acc-s" x1="65" y1="86" x2="65" y2="166" stroke-width="2"/>
+    <g class="ga-acc-s" stroke-width="1.6">
+      <line x1="65" y1="104" x2="40" y2="114"/><line x1="65" y1="104" x2="90" y2="114"/>
+      <line x1="65" y1="129" x2="40" y2="139"/><line x1="65" y1="129" x2="90" y2="139"/>
+      <line x1="65" y1="154" x2="40" y2="164"/><line x1="65" y1="154" x2="90" y2="164"/>
+    </g>
+    <polyline class="ga-light-s" points="78,190 85,181 92,186 100,175" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="ga-s" x="65" y="218">bilevel AC-OPF</text>
+  </g>
+  <circle class="ga-pop ga-bus-a" style="--d:0.25s" cx="40" cy="114" r="4"/>
+  <circle class="ga-pop ga-bus-b" style="--d:0.35s" cx="90" cy="114" r="4"/>
+  <circle class="ga-pop ga-bus-a" style="--d:0.45s" cx="40" cy="139" r="4"/>
+  <circle class="ga-pop ga-bus-a" style="--d:0.55s" cx="90" cy="139" r="4"/>
+  <circle class="ga-pop ga-bus-b" style="--d:0.65s" cx="40" cy="164" r="4"/>
+  <circle class="ga-pop ga-bus-a" style="--d:0.75s" cx="90" cy="164" r="4"/>
+  <circle class="ga-pop ga-light-f" style="--d:0.85s" cx="33" cy="185" r="4.5"/>
+  <!-- arrow 1 -->
+  <line class="ga-arrow ga-in" style="--d:1.0s" x1="117" y1="132" x2="146" y2="132" marker-end="url(#j12-arrow)"/>
+  <circle class="ga-dot ga-go" style="--d:1.0s;--dx:24px" cx="119" cy="132" r="3.6"/>
+  <!-- One classifier per constraint -->
+  <g class="ga-in" style="--d:1.3s">
+    <text class="ga-h" x="200" y="32">One classifier</text>
+    <text class="ga-h" x="200" y="48">per constraint</text>
+  </g>
+  <g class="ga-in" style="--d:1.3s">
+    <rect class="ga-panel" x="155" y="77" width="90" height="30" rx="5"/>
+    <line class="ga-light-s" x1="165" y1="98" x2="235" y2="98" stroke-width="1.2"/>
+    <circle class="ga-acc-f" cx="172.5" cy="88" r="2.7"/><circle class="ga-acc-f" cx="186" cy="93" r="2.7"/><circle class="ga-acc-f" cx="197.5" cy="87" r="2.7"/>
+    <circle class="ga-hollow" cx="217.5" cy="92" r="2.7"/><circle class="ga-hollow" cx="229" cy="86" r="2.7"/>
+  </g>
+  <line class="ga-thresh ga-slide" style="--d:1.55s" x1="207.5" y1="80" x2="207.5" y2="104"/>
+  <g class="ga-in" style="--d:1.5s">
+    <rect class="ga-panel" x="155" y="117" width="90" height="30" rx="5"/>
+    <line class="ga-light-s" x1="165" y1="138" x2="235" y2="138" stroke-width="1.2"/>
+    <circle class="ga-acc-f" cx="170" cy="131" r="2.7"/><circle class="ga-acc-f" cx="181" cy="126" r="2.7"/>
+    <circle class="ga-hollow" cx="203" cy="132" r="2.7"/><circle class="ga-hollow" cx="218" cy="127" r="2.7"/><circle class="ga-hollow" cx="231" cy="132" r="2.7"/>
+  </g>
+  <line class="ga-thresh ga-slide" style="--d:1.75s" x1="192" y1="120" x2="192" y2="144"/>
+  <g class="ga-in" style="--d:1.7s">
+    <rect class="ga-panel" x="155" y="157" width="90" height="30" rx="5"/>
+    <line class="ga-light-s" x1="165" y1="178" x2="235" y2="178" stroke-width="1.2"/>
+    <circle class="ga-acc-f" cx="171" cy="168" r="2.7"/><circle class="ga-hollow" cx="186" cy="172" r="2.7"/>
+    <circle class="ga-acc-f" cx="199" cy="167" r="2.7"/><circle class="ga-hollow" cx="212" cy="171" r="2.7"/><circle class="ga-acc-f" cx="226" cy="166" r="2.7"/>
+  </g>
+  <line class="ga-thresh ga-slide" style="--d:1.95s" x1="200" y1="160" x2="200" y2="184"/>
+  <text class="ga-s ga-in" style="--d:2.1s" x="200" y="205">three sets</text>
+  <!-- arrow 2 -->
+  <line class="ga-arrow ga-in" style="--d:2.4s" x1="253" y1="132" x2="281" y2="132" marker-end="url(#j12-arrow)"/>
+  <circle class="ga-dot ga-go" style="--d:2.4s;--dx:23px" cx="255" cy="132" r="3.6"/>
+  <!-- three sets -->
+  <rect class="ga-acc-f ga-pop" style="--d:2.8s" x="290" y="84.5" width="15" height="15" rx="2.5"/>
+  <text class="ga-l ga-left ga-in" style="--d:2.8s" x="312" y="96.5">Active</text>
+  <rect class="ga-off ga-pop" style="--d:3.05s" x="290" y="124.5" width="15" height="15" rx="2.5"/>
+  <text class="ga-s ga-left ga-in" style="--d:3.05s" x="312" y="136">Inactive</text>
+  <g class="ga-pop" style="--d:3.3s">
+    <rect class="ga-pale-f ga-acc-s" x="290" y="164.5" width="15" height="15" rx="2.5" stroke-width="1.5"/>
+    <text class="ga-q" x="297.5" y="176">?</text>
+  </g>
+  <text class="ga-l ga-left ga-in" style="--d:3.3s" x="312" y="176.5">Unpredictable</text>
+  <g class="ga-in" style="--d:3.7s">
+    <text class="ga-s" x="330" y="207">active and unpredictable</text>
+    <text class="ga-s" x="330" y="220">stay in the reduced model</text>
+  </g>
+  <!-- result -->
+  <g class="ga-in" style="--d:4.2s">
+    <line class="ga-rule" x1="20" y1="252" x2="380" y2="252"/>
+    <text class="ga-result" x="200" y="276">Up to 10× faster, objective within −3% to +4%</text>
+  </g>
+</svg>

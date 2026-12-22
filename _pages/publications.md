@@ -7,7 +7,7 @@ band: profile
 # Keep each list ordered newest first: numbering counts down from the top.
 # Fields: authors, title, venue, year, link_url, quartile, status, abstract, figure
 #   abstract, figure - optional; the 3 newest journal articles with an abstract are
-#                      featured on the homepage (figure = graphical abstract image)
+#                      featured on the homepage (figure = id of _includes/papers/<id>.svg)
 #   quartile - SCImago Journal Rank (SJR) best quartile, see https://www.scimagojr.com
 #              (leave empty if the journal is not ranked yet)
 #   status   - optional badge, e.g. "Early access" or "Accepted"
@@ -26,7 +26,7 @@ journal_articles:
     quartile: "Q1"
     status: "Early access"
     link_url: "https://doi.org/10.1109/TSG.2026.3681028"
-    figure: "/images/papers/J13.svg"   # graphical abstract (homepage)
+    figure: "J13"   # graphical abstract: _includes/papers/J13.svg
     abstract: "Power system scheduling problems are solved repeatedly and require fast computation for real time deployment of asset setpoints. Bilevel optimization is often employed due to its ability to capture the hierarchical structure between network operators and end users. However, the inherent complexity of bilevel models makes repeated solutions computationally expensive. To address this, we propose a surrogate modeling approach that predicts the set of active constraints in the full bilevel formulation, thereby significantly reducing computational effort. Rather than relying on extensive sampling over uncertain parameters, we exploit the bipartite graph structure of optimization problems and apply Graph Neural Networks (GNNs) to learn constraint activity directly by leveraging the intrinsic geometric dependencies of the optimization models. We evaluate the end to end approach by comparing the surrogate objective values and computational speedup against the original problem, benchmarking against Random Forest (RF) and Feed-foward Neural Network (FNN) classifiers across a range of increasingly complex test cases, from linear programming problems to mixed integer linear programming and bilevel problems. Results show that GNN based models, which encode mathematical properties like complementary slackness and binary activations to reduce model complexity, achieve up to 10-20x speedup with an objective deviation under 4% and a 99% optimality ratio. This represents superior performance to RFs and FNN, highlighting the suitability of GNNs for directly encoding the mathematical structure of optimization models, thanks to its inherent topology awareness to solve complex constraint activity prediction tasks in power system scheduling."
   - authors: "<strong>Lingkang Jin</strong>, Laurens Bliek, Nikolaos G. Paterakis"
     title: "Learning Active Constraints for Bilevel Optimization: Evaluating Classification Metrics on Real-World Distribution System Data"
@@ -34,7 +34,7 @@ journal_articles:
     year: "2026"
     quartile: "Q1"
     link_url: "https://doi.org/10.1109/TSG.2025.3632419"
-    figure: "/images/papers/J12.svg"   # graphical abstract (homepage)
+    figure: "J12"   # graphical abstract: _includes/papers/J12.svg
     abstract: "Bilevel optimization provides a useful power system modeling framework, but it is computationally demanding due to its NP-hard nature and the need for frequent solutions under uncertainty. To mitigate this, machine learning can be used to predict active constraints, enabling the deduction of a reduced problem formulation. However, prediction errors are inevitable, and synthetic training data may not fully reflect real-world conditions. This paper presents a structured approach to managing uncertainty by classifying constraints into three sets – active, inactive, and unpredictable – where each constraint is modeled using a separate binary classifier. The method is applied to a real-world bilevel distribution system optimization problem: the upper level solves an AC Optimal Power Flow, while the lower level minimizes residential photovoltaic power curtailment. Training data are generated from daily exact bilevel solutions, incorporating variability in electricity prices, consumption, and photovoltaic power generation. Results show that the reduced formulation effectively solves the problem, up to 10 times faster with a marginal objective value deviation (-3% to +4%)."
   - authors: "<strong>Lingkang Jin</strong>, Mosè Rossi, Andrea Monforti Ferrario, Francesca Mennilli, Gabriele Comodi"
     title: "Designing hybrid energy storage systems for steady green hydrogen production in residential areas: A GIS-based framework"
@@ -42,7 +42,7 @@ journal_articles:
     year: "2025"
     quartile: "Q1"
     link_url: "https://www.sciencedirect.com/science/article/pii/S0306261925004957"
-    figure: "/images/papers/J11.svg"   # graphical abstract (homepage)
+    figure: "J11"   # graphical abstract: _includes/papers/J11.svg
     abstract: "The constant operation of water electrolyzers prevents degradation caused by operational fluctuations, preserving performance. This study introduces a MILP-based design framework for hybrid energy storage systems, integrating photovoltaic systems, Lithium-ion batteries, and alkaline electrolyzers operating at constant rated conditions. The framework targets energy-independent residential users, fully meeting electrical loads while incorporating spatial analysis via a GIS-based management module. Applied to the Italian context, the framework uses historical data for residential end-users with 1.5–3.0 kW electrical loads. The results indicate photovoltaic systems sized between 3.0–4.5 kW, Lithium-ion batteries with 6.0–7.0 kWh capacity, and alkaline electrolyzers sized at 100–260 W for daily loads of 2.8–6.0 kWh. Lithium-ion batteries account for approximately 60% of the total system cost. A levelized hydrogen cost of 12–19 €/kg is required to cover the overall investment costs. Additionally, the system offers environmental benefits, with CO₂ emission reductions of approximately 0.35 to 0.83 tons per user annually."
   - authors: "<strong>Lingkang Jin</strong>, Rafael Nogueira Nakashima, Gabriele Comodi, Henrik Lund Frandsen"
     title: "Alkaline electrolysis for green hydrogen production: A novel, simple model for thermo-electrochemical coupled system analysis"

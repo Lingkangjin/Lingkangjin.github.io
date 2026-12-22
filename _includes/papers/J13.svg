@@ -1,0 +1,83 @@
+<svg class="ga" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Graphical abstract: the bilevel problem is written as a bipartite graph of variables and constraints; a topology-aware graph neural network reads it and predicts which constraints are active, which gives a reduced problem. Result: 10 to 20 times faster, under 4 percent objective gap and 99 percent optimal.">
+  <defs>
+    <marker id="j13-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="ga-ink-f" d="M 0 1 L 10 5 L 0 9 L 2.2 5 z"/>
+    </marker>
+  </defs>
+  <rect class="ga-bg" width="400" height="300"/>
+  <!-- Bipartite graph -->
+  <g class="ga-in" style="--d:0s">
+    <text class="ga-h" x="62" y="32">Bilevel problem</text>
+    <text class="ga-s" x="62" y="48">as a bipartite graph</text>
+  </g>
+  <g class="ga-light-s" stroke-width="1.5">
+    <line class="ga-draw" style="--d:0.2s" pathLength="1" x1="37.5" y1="80" x2="97.5" y2="95"/>
+    <line class="ga-draw" style="--d:0.25s" pathLength="1" x1="37.5" y1="80" x2="97.5" y2="140"/>
+    <line class="ga-draw" style="--d:0.3s" pathLength="1" x1="37.5" y1="120" x2="97.5" y2="95"/>
+    <line class="ga-draw" style="--d:0.35s" pathLength="1" x1="37.5" y1="120" x2="97.5" y2="185"/>
+    <line class="ga-draw" style="--d:0.4s" pathLength="1" x1="37.5" y1="160" x2="97.5" y2="140"/>
+    <line class="ga-draw" style="--d:0.45s" pathLength="1" x1="37.5" y1="160" x2="97.5" y2="185"/>
+    <line class="ga-draw" style="--d:0.5s" pathLength="1" x1="37.5" y1="200" x2="97.5" y2="185"/>
+  </g>
+  <g class="ga-in" style="--d:0s">
+    <g class="ga-panel ga-acc-s" stroke-width="1.8">
+      <circle cx="37.5" cy="80" r="8"/><circle cx="37.5" cy="120" r="8"/>
+      <circle cx="37.5" cy="160" r="8"/><circle cx="37.5" cy="200" r="8"/>
+    </g>
+    <g class="ga-pale-f ga-acc-s" stroke-width="1.8">
+      <rect x="89" y="86.5" width="17" height="17" rx="3"/><rect x="89" y="131.5" width="17" height="17" rx="3"/>
+      <rect x="89" y="176.5" width="17" height="17" rx="3"/>
+    </g>
+    <text class="ga-s" x="37.5" y="226">variables</text>
+    <text class="ga-s" x="97.5" y="212">constraints</text>
+  </g>
+  <!-- arrow 1 -->
+  <line class="ga-arrow ga-in" style="--d:0.85s" x1="117" y1="140" x2="146" y2="140" marker-end="url(#j13-arrow)"/>
+  <circle class="ga-dot ga-go" style="--d:0.85s;--dx:24px" cx="119" cy="140" r="3.6"/>
+  <!-- GNN -->
+  <g class="ga-in" style="--d:1.15s">
+    <text class="ga-h" x="197.5" y="32">GNN</text>
+    <text class="ga-s" x="197.5" y="48">graph neural network</text>
+    <text class="ga-s" x="197.5" y="214">topology-aware</text>
+    <rect class="ga-panel" x="152.5" y="82.5" width="90" height="115" rx="5"/>
+  </g>
+  <g class="ga-light-s" stroke-width="1.5">
+    <line class="ga-draw" style="--d:1.55s" pathLength="1" x1="172.5" y1="107.5" x2="197.5" y2="122.5"/>
+    <line class="ga-draw" style="--d:1.55s" pathLength="1" x1="172.5" y1="107.5" x2="197.5" y2="157.5"/>
+    <line class="ga-draw" style="--d:1.6s" pathLength="1" x1="172.5" y1="140" x2="197.5" y2="122.5"/>
+    <line class="ga-draw" style="--d:1.6s" pathLength="1" x1="172.5" y1="140" x2="197.5" y2="157.5"/>
+    <line class="ga-draw" style="--d:1.65s" pathLength="1" x1="172.5" y1="172.5" x2="197.5" y2="122.5"/>
+    <line class="ga-draw" style="--d:1.65s" pathLength="1" x1="172.5" y1="172.5" x2="197.5" y2="157.5"/>
+    <line class="ga-draw" style="--d:2.05s" pathLength="1" x1="197.5" y1="122.5" x2="222.5" y2="140"/>
+    <line class="ga-draw" style="--d:2.05s" pathLength="1" x1="197.5" y1="157.5" x2="222.5" y2="140"/>
+  </g>
+  <circle class="ga-acc-f ga-pop" style="--d:1.3s" cx="172.5" cy="107.5" r="5.5"/>
+  <circle class="ga-acc-f ga-pop" style="--d:1.38s" cx="172.5" cy="140" r="5.5"/>
+  <circle class="ga-acc-f ga-pop" style="--d:1.46s" cx="172.5" cy="172.5" r="5.5"/>
+  <circle class="ga-acc-f ga-pop" style="--d:1.8s" cx="197.5" cy="122.5" r="5.5"/>
+  <circle class="ga-acc-f ga-pop" style="--d:1.88s" cx="197.5" cy="157.5" r="5.5"/>
+  <circle class="ga-panel ga-acc-s ga-pop" style="--d:2.3s" cx="222.5" cy="140" r="6" stroke-width="2.4"/>
+  <!-- arrow 2 -->
+  <line class="ga-arrow ga-in" style="--d:2.6s" x1="250" y1="140" x2="279" y2="140" marker-end="url(#j13-arrow)"/>
+  <circle class="ga-dot ga-go" style="--d:2.6s;--dx:24px" cx="252" cy="140" r="3.6"/>
+  <!-- predicted active set -->
+  <g class="ga-in" style="--d:2.9s">
+    <text class="ga-h" x="332.5" y="32">Active set</text>
+    <text class="ga-s" x="332.5" y="48">predicted</text>
+  </g>
+  <rect class="ga-acc-f ga-pop" style="--d:3.0s" x="292.5" y="100" width="15" height="15" rx="2.5"/>
+  <text class="ga-l ga-left ga-in" style="--d:3.0s" x="314" y="111.5">active</text>
+  <rect class="ga-off ga-pop" style="--d:3.15s" x="292.5" y="127.5" width="15" height="15" rx="2.5"/>
+  <text class="ga-s ga-left ga-in" style="--d:3.15s" x="314" y="139">inactive</text>
+  <rect class="ga-acc-f ga-pop" style="--d:3.3s" x="292.5" y="155" width="15" height="15" rx="2.5"/>
+  <text class="ga-l ga-left ga-in" style="--d:3.3s" x="314" y="166.5">active</text>
+  <rect class="ga-off ga-pop" style="--d:3.45s" x="292.5" y="182.5" width="15" height="15" rx="2.5"/>
+  <text class="ga-s ga-left ga-in" style="--d:3.45s" x="314" y="194">inactive</text>
+  <path class="ga-acc-s ga-draw" style="--d:3.75s" pathLength="1" d="M 289 205 Q 289 210 296 210 L 326.5 210 Q 332.5 210 332.5 215 Q 332.5 210 338.5 210 L 370.5 210 Q 377.5 210 377.5 205" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+  <text class="ga-l ga-acc-txt ga-in" style="--d:4.0s" x="332.5" y="229">reduced problem</text>
+  <!-- result -->
+  <g class="ga-in" style="--d:4.4s">
+    <line class="ga-rule" x1="20" y1="252" x2="380" y2="252"/>
+    <text class="ga-result" x="200" y="276">10–20× faster, under 4% objective gap, 99% optimal</text>
+  </g>
+</svg>

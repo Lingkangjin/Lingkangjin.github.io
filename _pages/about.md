@@ -173,22 +173,119 @@ software:
   }
 
   /* ───────── Latest journal articles: graphical abstract left, title + short abstract right ───────── */
-  .latest { display: flex; flex-direction: column; gap: 1.25rem; }
+  .latest { display: flex; flex-direction: column; gap: 1.75rem; }
   .latest__item {
     display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 21rem minmax(0, 1fr);
+    gap: 1.75rem;
     align-items: start;
-    padding-bottom: 1.25rem;
+    padding-bottom: 1.75rem;
     border-bottom: 1px solid var(--ac-line);
   }
   .latest__item:last-child { border-bottom: none; padding-bottom: 0; }
-  .latest__fig {
-    width: 100%;
-    height: auto;
+
+  /* Figure panel: inline SVG in the --brand-* figure tints (stay light in dark mode).
+     Still by default; a click plays the method once and ends on the result. */
+  .latest__fig { display: block; margin: 0; }  /* the theme makes <figure> a flex row */
+  .latest__frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--brand-border);
+    border-radius: 6px;
     background: #fff;
-    border: 1px solid var(--ac-line);
-    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(31, 41, 55, 0.06);
+  }
+  .latest__frame .ga { display: block; width: 100%; height: auto; }
+  .latest__fig.is-ready .latest__frame { cursor: pointer; }
+  .latest__track {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 3px;
+    background: var(--brand-main);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .latest__fig.is-playing .latest__track { animation: latest-track var(--ga-len, 5.6s) linear both; }
+  @keyframes latest-track { to { transform: scaleX(1); } }
+  .latest__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.1rem;
+    border: none;
+    background: none;
+    color: var(--ac-accent);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .latest__play:hover { text-decoration: underline; }
+  .latest__play:focus-visible,
+  .latest__more:focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; border-radius: 2px; }
+  .latest__play[disabled] { color: var(--ac-muted); cursor: default; text-decoration: none; }
+  .latest__play svg { width: 0.7rem; height: 0.7rem; fill: currentColor; }
+
+  /* ── Graphical-abstract drawing tokens (shared by _includes/papers/*.svg) ── */
+  .ga { font-family: inherit; }
+  .ga-bg      { fill: #fff; }
+  .ga-h       { font-family: "Source Serif 4", Georgia, serif; font-size: 15.5px; font-weight: 700; fill: #1F2937; text-anchor: middle; }
+  .ga-l       { font-size: 12.5px; font-weight: 700; fill: #1F2937; text-anchor: middle; }
+  .ga-s       { font-size: 11.5px; fill: #6B7280; text-anchor: middle; }
+  .ga-left    { text-anchor: start; }
+  .ga-result  { font-size: 13px; font-weight: 700; fill: var(--brand-main, #1F5FA8); text-anchor: middle; }
+  .ga-acc-txt { fill: var(--brand-main, #1F5FA8); }
+  .ga-tank-txt { font-size: 12px; font-weight: 700; fill: #fff; text-anchor: middle; }
+  .ga-q       { font-size: 11px; font-weight: 700; fill: var(--brand-main, #1F5FA8); text-anchor: middle; }
+  .ga-panel   { fill: #fff; stroke: var(--brand-border, #C9DBEF); stroke-width: 1.2; }
+  .ga-acc-f   { fill: var(--brand-main, #1F5FA8); }
+  .ga-light-f { fill: var(--brand-light, #7FB2E5); }
+  .ga-pale-f  { fill: var(--brand-pale, #DCE9F7); }
+  .ga-tint-f  { fill: var(--brand-tint, #F5F8FC); }
+  .ga-ink-f   { fill: #1F2937; }
+  .ga-acc-s   { stroke: var(--brand-main, #1F5FA8); }
+  .ga-light-s { stroke: var(--brand-light, #7FB2E5); }
+  .ga-ink-s   { stroke: #1F2937; }
+  .ga-white-s { stroke: #fff; }
+  .ga-grid-s  { stroke: var(--brand-border, #C9DBEF); }
+  .ga-arrow   { stroke: #1F2937; stroke-width: 1.5; stroke-linecap: round; }
+  .ga-supply  { fill: none; stroke: #6B7280; stroke-width: 1.5; stroke-dasharray: 4 3.5; }
+  .ga-rule    { stroke: var(--brand-border, #C9DBEF); stroke-width: 1; }
+  .ga-dot     { fill: var(--brand-main, #1F5FA8); stroke: #fff; stroke-width: 1; opacity: 0; }
+  .ga-hollow  { fill: #fff; stroke: var(--brand-main, #1F5FA8); stroke-width: 1.3; }
+  .ga-thresh  { stroke: #1F2937; stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+  .ga-off     { fill: none; stroke: #9CA3AF; stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .ga-bus-a   { fill: var(--brand-main, #1F5FA8); stroke: var(--brand-main, #1F5FA8); stroke-width: 1.5; }
+  .ga-bus-b   { fill: #fff; stroke: var(--brand-main, #1F5FA8); stroke-width: 1.5; }
+  .ga-bub     { opacity: 0; }
+
+  /* Motion vocabulary: every step waits for its --d, then settles in its static (final) look */
+  .ga-pop, .ga-rise, .ga-bub, .ga-pin { transform-box: fill-box; }
+  .ga-pop  { transform-origin: center; }
+  .ga-pin  { transform-origin: bottom; }
+  .ga-rise { transform-origin: bottom; }
+  .is-playing .ga-in    { animation: ga-in 0.5s ease-out var(--d, 0s) both; }
+  .is-playing .ga-pop   { animation: ga-pop 0.45s cubic-bezier(.3, 1.5, .6, 1) var(--d, 0s) both; }
+  .is-playing .ga-rise  { animation: ga-rise 0.45s ease-out var(--d, 0s) both; }
+  .is-playing .ga-slow  { animation-duration: 1.1s; }
+  .is-playing .ga-draw  { stroke-dasharray: 1; animation: ga-draw 0.45s ease-in-out var(--d, 0s) both; }
+  .is-playing .ga-go    { animation: ga-go 0.7s ease-in-out var(--d, 0s) both; }
+  .is-playing .ga-slide { animation: ga-slide 0.6s ease-out var(--d, 0s) both; }
+  .is-playing .ga-bub   { animation: ga-bub 0.9s ease-in var(--d, 0s) 2 both; }
+  @keyframes ga-in    { from { opacity: 0.08; } to { opacity: 1; } }
+  @keyframes ga-pop   { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes ga-rise  { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes ga-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes ga-go    { 0% { transform: translateX(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateX(var(--dx, 24px)); opacity: 0; } }
+  @keyframes ga-slide { from { transform: translateX(-22px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes ga-bub   { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-18px); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* keep the step-by-step reveal, drop the movement */
+    .is-playing .ga-pop, .is-playing .ga-rise, .is-playing .ga-slide, .is-playing .ga-draw { animation-name: ga-in; }
+    .is-playing .ga-draw { stroke-dasharray: none; }
+    .is-playing .ga-go, .is-playing .ga-bub { animation: none; }
   }
   .latest__title { margin: 0 0 0.3rem; font-size: 1.05rem; line-height: 1.35; }
   .latest__title a { text-decoration: none; }
@@ -218,7 +315,7 @@ software:
 
   @media (max-width: 700px) {
     .latest__item { grid-template-columns: 1fr; gap: 0.75rem; }
-    .latest__fig { max-width: 320px; }
+    .latest__fig { max-width: 26rem; }
   }
 
   /* ───────── Software ───────── */
@@ -408,7 +505,13 @@ His research brings **detailed multi-physics models of energy assets into system
 <div class="latest">
 {% for a in latest limit: 3 %}
   <article class="latest__item">
-    {% if a.figure %}<img class="latest__fig" src="{{ a.figure | relative_url }}" alt="Graphical abstract: {{ a.title }}" loading="lazy">{% endif %}
+    {% if a.figure %}<figure class="latest__fig">
+      <div class="latest__frame">
+{% include papers/{{ a.figure }}.svg %}
+        <span class="latest__track" aria-hidden="true"></span>
+      </div>
+      <button type="button" class="latest__play" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1 L9 5 L2 9 z"/></svg><span>Play animation</span></button>
+    </figure>{% endif %}
     <div class="latest__body">
       <h3 class="latest__title"><a href="{{ a.link_url }}" target="_blank" rel="noopener noreferrer">{{ a.title }}</a></h3>
       <p class="latest__meta">{{ a.authors }} · <i>{{ a.venue | split: "," | first }}</i>, {{ a.year }}
@@ -433,6 +536,38 @@ His research brings **detailed multi-physics models of energy assets into system
       btn.textContent = open ? "Show less" : "Read full abstract";
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+  });
+
+  /* Graphical abstracts: still by default; a click plays the method once.
+     The animation ends in the same state as the still figure. */
+  document.querySelectorAll(".latest__fig").forEach(function (fig) {
+    var btn = fig.querySelector(".latest__play");
+    var label = btn.querySelector("span");
+    var frame = fig.querySelector(".latest__frame");
+    /* length = the latest step delay + its duration */
+    var last = 0;
+    fig.querySelectorAll(".ga [style*='--d']").forEach(function (el) {
+      last = Math.max(last, parseFloat(el.style.getPropertyValue("--d")) || 0);
+    });
+    var len = last + 0.6;
+    fig.style.setProperty("--ga-len", len + "s");
+    var timer;
+    function play() {
+      if (fig.classList.contains("is-playing")) return;
+      void fig.offsetWidth; /* restart the CSS animations */
+      fig.classList.add("is-playing");
+      btn.disabled = true;
+      label.textContent = "Playing";
+      timer = setTimeout(function () {
+        fig.classList.remove("is-playing");
+        btn.disabled = false;
+        label.textContent = "Replay animation";
+      }, len * 1000);
+    }
+    btn.hidden = false;
+    fig.classList.add("is-ready");
+    btn.addEventListener("click", play);
+    frame.addEventListener("click", play);
   });
 </script>
 
